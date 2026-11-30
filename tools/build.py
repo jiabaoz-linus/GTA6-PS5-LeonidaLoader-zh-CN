@@ -1,4 +1,4 @@
-"""为经校验的 LeonidaLoader v0.3b1 应用简体中文界面和名称。"""
+"""Apply the Simplified Chinese menu and catalogs to a verified LeonidaLoader v0.3b1 ELF."""
 import argparse
 import hashlib
 import html
@@ -173,7 +173,7 @@ def localize_map(original, result):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="为经校验的 LeonidaLoader v0.3b1 应用简体中文界面和名称。")
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
