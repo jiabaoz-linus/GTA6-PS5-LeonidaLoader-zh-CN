@@ -29,6 +29,31 @@ def cstring(blob, start):
     return bytes(blob[start:blob.index(0, start)]).decode("utf-8")
 
 
+def localize_menu_font(result):
+    """Let Scaleform resolve the default face for the menu's dynamic text fields."""
+    # The original formatter appends the theme ID and copies fixed-length fragments.
+    # Keep the ID as metadata so that size, color and alignment are built as before.
+    attributes = (
+        (0x8D532, b'<p align="center"><font face="$font'),
+        (0x8E1AC, b'</font><font face="$font'),
+        (0x8E1E3, b'"><font face="$font'),
+    )
+    # These three field initializers explicitly set TextField.embedFonts to true.
+    # Validate the whole assignment, then change only the Boolean value.
+    fields = (
+        (0x5D922, bytes.fromhex("48 c7 80 c8 08 00 00 01 00 00 00")),
+        (0x78722, bytes.fromhex("49 c7 47 20 01 00 00 00")),
+        (0x7B352, bytes.fromhex("48 c7 41 20 01 00 00 00")),
+    )
+    for offset, expected in (*attributes, *fields):
+        if result[offset:offset + len(expected)] != expected:
+            raise ValueError(f"菜单字体格式与 v0.3b1 不匹配：{offset:#x}")
+    for offset, fragment in attributes:
+        result[offset:offset + len(fragment)] = fragment.replace(b'face="$font', b'data-font="')
+    for offset, assignment in fields:
+        result[offset + len(assignment) - 4] = 0
+
+
 def localize_models(original, result):
     cursor, limit = 0xA90B0, 0xA9590
     if any(result[cursor:limit]):
@@ -190,6 +215,7 @@ def main():
         raise ValueError("基础菜单汉化校验失败")
     localize_models(original, result)
     localize_map(original, result)
+    localize_menu_font(result)
     if args.output.exists():
         if args.output.read_bytes() != result:
             parser.error("输出路径已有其他文件，请选择新文件名")

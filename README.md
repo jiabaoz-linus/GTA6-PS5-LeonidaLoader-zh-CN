@@ -1,16 +1,22 @@
 # GTA VI｜Leonida 菜单简体中文版（PS5）
 
-这是 AlexZero 的 Leonida Mod Menu 简体中文汉化补丁，适用于 **v0.3b1**，当前汉化版为 **r2**。菜单里的武器、载具、地点和探索提示都做了中文处理。原版和作者动态请看 [GoodFeelings 原项目主页](https://goodfeelings.cc/)、[AlexZero](https://x.com/Alex0_SH) 或 [项目 Discord](https://discord.gg/xFGK9vnve6)。
+这是 AlexZero 的 Leonida Mod Menu 简体中文汉化补丁，适用于 **v0.3b1**。菜单里的武器、载具、地点和探索提示都做了中文处理。原版和作者动态请看 [GoodFeelings 原项目主页](https://goodfeelings.cc/)、[AlexZero](https://x.com/Alex0_SH) 或 [项目 Discord](https://discord.gg/xFGK9vnve6)。
 
 ## 生成汉化版 ELF
 
-准备好原版 `LeonidaLoader_v0.3b1.elf`，从 [v0.3b1-r2 发布页](https://github.com/jiabaoz-linus/GTA6-PS5-LeonidaLoader-zh-CN/releases/tag/v0.3b1-r2) 下载 `Source code (zip)` 并解压。把原版 ELF 放到 `README.md` 旁边，在这个目录打开终端，用 Python 3.9 或更高版本运行：
+当前分支生成 **r3-test 字体测试版**。从[发布页](https://github.com/jiabaoz-linus/GTA6-PS5-LeonidaLoader-zh-CN/releases)下载对应版本的 `Source code (zip)` 并解压。把原版 `LeonidaLoader_v0.3b1.elf` 放到 `README.md` 旁边，在这个目录打开终端，用 Python 3.9 或更高版本运行：
 
 ```powershell
-python tools/build.py "LeonidaLoader_v0.3b1.elf" "LeonidaLoader_v0.3b1_zh-CN_r2.elf"
+python tools/build.py "LeonidaLoader_v0.3b1.elf" "LeonidaLoader_v0.3b1_zh-CN_r3-test.elf"
 ```
 
-脚本只用 Python 标准库。运行成功后，同一目录下会多出 `LeonidaLoader_v0.3b1_zh-CN_r2.elf`。如果提示原版文件不匹配，可以用文末的校验值核对手里的版本。
+脚本只用 Python 标准库，运行成功后会打印生成文件的 SHA-256。文末有原版和两个汉化版本的校验值。要生成旧版，请使用 [r2 发布页](https://github.com/jiabaoz-linus/GTA6-PS5-LeonidaLoader-zh-CN/releases/tag/v0.3b1-r2)里的脚本。
+
+### 菜单里的中文显示成方块
+
+有玩家在 r2 上遇到过这种情况：左侧的「已载入」提示能显示中文，右侧菜单里的汉字却全是方块。r3-test 调整了右侧菜单的字体设置，让游戏为菜单文本框选用默认字体。这个版本还在等 PS5 实机验证。
+
+测试时先看主菜单，再打开武器或地点列表，检查汉字和左侧图标是否都能显示。反馈时请注明游戏的显示语言，并附一张菜单截图。
 
 ## 补丁兼容性和菜单按键
 
@@ -49,3 +55,4 @@ python tools/build.py "LeonidaLoader_v0.3b1.elf" "LeonidaLoader_v0.3b1_zh-CN_r2.
 | --- | --- |
 | 原版 v0.3b1 | `f22af88fb5882584f5ec259a03a714b6c157e01d3f668cde7e0906b3561e9cb2` |
 | 简体中文版 v0.3b1-r2 | `c775110f1ea6e593ab362b927c1d5cc6a56ba008ddc7158ad8a917cf5b5668a6` |
+| 中文字体测试版 v0.3b1-r3-test | `69774a7a88852ebb8ebbac8829de8a3913ab508e01c1d99782f5639654cf34ae` |
